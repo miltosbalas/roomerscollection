@@ -476,7 +476,7 @@ var Tf = [{
         }
     },
     Of = {
-        instagram: `https://instagram.com/roomershotels`,
+        instagram: `https://www.instagram.com/roomerscollection`,
         facebook: `https://facebook.com/roomershotels`,
         whatsapp: `https://wa.me/306989787742`
     },
