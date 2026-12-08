@@ -477,7 +477,7 @@ var Tf = [{
     },
     Of = {
         instagram: `https://www.instagram.com/roomerscollection`,
-        facebook: `https://facebook.com/roomershotels`,
+        facebook: `https://www.facebook.com/share/1FLbEyDZWA/?mibextid=wwXIfr`,
         whatsapp: `https://wa.me/306989787742`
     },
     kf = {
