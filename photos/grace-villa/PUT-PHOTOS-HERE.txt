@@ -1,2 +1,0 @@
-Upload the photos for Grace Villa Mykonos in this folder, then list them in assets/photos.js
-(see the instructions at the top of that file). You can delete this note afterwards.
