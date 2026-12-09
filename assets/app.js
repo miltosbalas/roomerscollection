@@ -476,8 +476,8 @@ var Tf = [{
         }
     },
     Of = {
-        instagram: `https://www.instagram.com/roomerscollection`,
-        facebook: `https://www.facebook.com/share/1FLbEyDZWA/?mibextid=wwXIfr`,
+        instagram: `https://instagram.com/roomershotels`,
+        facebook: `https://facebook.com/roomershotels`,
         whatsapp: `https://wa.me/306989787742`
     },
     kf = {
@@ -3734,7 +3734,7 @@ var nh = `https://www.casagekkomykonos.com/wp-content/uploads/elementor/thumbs`,
             }
         }],
         gallery: [`${rh}/Hosting-1599907884845241508/original/82613a72-ee7e-4c80-bd3f-faf886fb80e3.jpeg`, `${rh}/Hosting-1599907884845241508/original/0e30e88d-3c0e-426f-a958-6fdada15c700.jpeg`, `${rh}/Hosting-1606484399597387280/original/7b237c29-2540-40e4-aaa4-1e3242a4a5e1.jpeg`, `${rh}/Hosting-1599907884845241508/original/5af862f7-9716-4558-a6be-3f2d32363752.jpeg`, `${rh}/Hosting-1606484399597387280/original/b4773cc4-1927-474e-bac9-0a6fbdac9dd9.jpeg`, `${rh}/Hosting-1606783238042769248/original/2595d7f9-3a61-4367-8155-73c0f91d4cc3.jpeg`, `${rh}/Hosting-1606487442614467956/original/36f61aac-b138-42d7-a287-05ea4a6f79fc.jpeg`, `${rh}/Hosting-1606783238042769248/original/e2c1e7cb-0b02-4d51-9d2a-9123864853ec.jpeg`, `${rh}/Hosting-1606490987054106581/original/da31a1b1-e066-4986-b549-cf6d8e2d3c94.jpeg`, `${rh}/Hosting-1606487442614467956/original/dda61439-011a-4936-9a0c-defbf3924806.jpeg`],
-        bookingUrl: `https://www.booking.com/Share-L6Odj5H`,
+        bookingUrl: `https://www.booking.com/Share-8WFnlX`,
         websiteUrl: `https://roumershimara.com/`,
         phone: `+30 698 978 7742`,
         phoneHref: `tel:+306989787742`
@@ -4045,6 +4045,17 @@ var nh = `https://www.casagekkomykonos.com/wp-content/uploads/elementor/thumbs`,
         source: `Falstaff`
     }],
     sh = e => String(e || ``).toLowerCase().replace(/[^a-z0-9]/g, ``);
+
+(function() {
+    var P = window.PHOTOS || {};
+    ah.forEach(function(p) {
+        var g = P[p.slug];
+        g && g.length && (p.gallery = g.slice())
+    })
+})();
+var HERO = window.PHOTOS && window.PHOTOS.hero && window.PHOTOS.hero.length ? window.PHOTOS.hero.slice() : ih.map(function(e) {
+    return e.image
+});
 
 function ch(e) {
     return `/` + sh(e)
@@ -4404,15 +4415,15 @@ function vh() {
     return (0, x.useEffect)(() => {
         if (t) return;
         let e = window.setInterval(() => {
-            r(e => (e + 1) % ih.length)
+            r(e => (e + 1) % HERO.length)
         }, 7e3);
         return () => window.clearInterval(e)
     }, [t]), (0, S.jsxs)(`section`, {
         className: `hero-home isolate`,
         children: [(0, S.jsxs)(`div`, {
             className: `absolute inset-0 -z-10 overflow-hidden`,
-            children: [ih.map((e, t) => (0, S.jsx)(Xm, {
-                src: e.image,
+            children: [HERO.map((e, t) => (0, S.jsx)(Xm, {
+                src: e,
                 alt: ``,
                 className: `absolute inset-0 h-full w-full object-cover transition-opacity duration-1800 ease-calm`,
                 style: {
@@ -4420,7 +4431,7 @@ function vh() {
                 },
                 fittingType: `fill`,
                 loading: t === 0 ? `eager` : `lazy`
-            }, e.id)), (0, S.jsx)(`div`, {
+            }, `h${t}`)), (0, S.jsx)(`div`, {
                 className: `absolute inset-0`,
                 style: {
                     background: `linear-gradient(to top, hsl(var(--alabaster) / 0.94) 0%, hsl(var(--alabaster) / 0.72) 24%, hsl(var(--alabaster) / 0.30) 52%, hsl(var(--alabaster) / 0.10) 78%, hsl(var(--alabaster) / 0.30) 100%)`
@@ -4428,28 +4439,9 @@ function vh() {
             })]
         }), (0, S.jsxs)(`div`, {
             className: `wrap hero-inner`,
-            children: [(0, S.jsx)(`span`, {
-                className: `eyebrow eyebrow-none animate-veil`,
-                children: e.hero_eyebrow
-            }), (0, S.jsx)(`h1`, {
-                className: `hero-title mt-5 max-w-4xl font-display text-balance text-onyx`,
-                children: e.hero_title
-            }), (0, S.jsx)(`p`, {
-                className: `hero-lede lede mt-5 max-w-2xl text-pretty text-onyx/75`,
-                children: e.hero_sub
-            }), (0, S.jsxs)(`div`, {
-                className: `hero-ctas mt-7 flex flex-wrap items-center gap-4`,
-                children: [(0, S.jsxs)(N, {
-                    to: `/collection`,
-                    className: `group inline-flex min-h-12 items-center gap-3 bg-onyx px-7 text-[11px] uppercase tracking-[0.24em] text-alabaster transition-colors duration-500 hover:bg-ochre`,
-                    children: [e.hero_cta1, (0, S.jsx)(Hf, {
-                        className: `h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5`
-                    })]
-                }), (0, S.jsx)(N, {
-                    to: `/contact`,
-                    className: `inline-flex min-h-12 items-center border border-onyx/40 px-7 text-[11px] uppercase tracking-[0.24em] text-onyx transition-colors duration-500 hover:border-onyx hover:bg-onyx hover:text-alabaster`,
-                    children: e.hero_cta2
-                })]
+            children: [(0, S.jsx)(`h1`, {
+                className: `sr-only`,
+                children: `Roomers Collection`
             }), (0, S.jsx)(`div`, {
                 className: `hero-bar-wrap`,
                 children: (0, S.jsx)(kh, {
@@ -4674,7 +4666,7 @@ function kh({
                     children: r.bk_property
                 }), t ? (0, S.jsx)(`span`, {
                     className: `mt-1.5 block truncate text-[16px] text-onyx`,
-                    children: m?.name
+                    children: `Roomers Collection`
                 }) : (0, S.jsxs)(`div`, {
                     className: `relative mt-1.5 flex items-center`,
                     children: [(0, S.jsxs)(`select`, {
@@ -5147,7 +5139,9 @@ function Vh() {
             className: `py-12 sm:py-14`,
             children: (0, S.jsxs)(`div`, {
                 className: `wrap`,
-                children: [(0, S.jsx)(kh, {}), (0, S.jsxs)(`div`, {
+                children: [(0, S.jsx)(kh, {
+                    className: `hero-book`
+                }), (0, S.jsxs)(`div`, {
                     className: `no-scrollbar -mx-5 mt-10 flex snap-x items-center gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0`,
                     children: [(0, S.jsxs)(`button`, {
                         type: `button`,
@@ -5570,7 +5564,7 @@ function Xh() {
         a = ah.filter(e => e.slug !== r.slug).slice(0, 3);
     return (0, S.jsxs)(S.Fragment, {
         children: [(0, S.jsxs)(`section`, {
-            className: `relative isolate flex min-h-[78svh] flex-col justify-end overflow-hidden`,
+            className: `property-hero relative isolate flex flex-col justify-end overflow-hidden`,
             children: [(0, S.jsxs)(`div`, {
                 className: `absolute inset-0 -z-10`,
                 children: [(0, S.jsx)(Xm, {
@@ -5585,7 +5579,7 @@ function Xh() {
                     }
                 })]
             }), (0, S.jsxs)(`div`, {
-                className: `wrap pb-14 pt-[38svh]`,
+                className: `wrap property-inner`,
                 children: [(0, S.jsxs)(`nav`, {
                     className: `flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-onyx/45`,
                     children: [(0, S.jsx)(N, {
@@ -5642,16 +5636,14 @@ function Xh() {
                             className: `h-4 w-4`
                         }), t.prop_website]
                     })]
+                }), (0, S.jsx)(`div`, {
+                    className: `hero-bar-wrap`,
+                    children: (0, S.jsx)(kh, {
+                        className: `hero-book`,
+                        lockedSlug: r.slug
+                    })
                 })]
             })]
-        }), (0, S.jsx)(`section`, {
-            className: `py-14 sm:py-16`,
-            children: (0, S.jsx)(`div`, {
-                className: `wrap`,
-                children: (0, S.jsx)(kh, {
-                    lockedSlug: r.slug
-                })
-            })
         }), (0, S.jsx)(jh, {
             id: `enquiry`,
             className: `border-t border-onyx/10 pt-16 sm:pt-20`,

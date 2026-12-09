@@ -1,0 +1,2 @@
+Upload the photos for Casa Gekko Mykonos in this folder, then list them in assets/photos.js
+(see the instructions at the top of that file). You can delete this note afterwards.
