@@ -1,0 +1,21 @@
+HOW TO CHANGE PHOTOS (Casa Gekko, Grace Villa, Albanian Riviera, Home)
+=======================================================================
+1. On GitHub open the folder  photos / casa-gekko   (or grace-villa, albanian-riviera, home)
+   -> Add file -> Upload files -> drop your new JPGs -> Commit.
+   Tips: JPG, ~2400 px wide, under 600 KB, names without spaces (pool-sunset.jpg).
+
+2. Open  assets / photos.js  -> pencil icon (edit).
+   Each property has a list. One photo = one line:
+       "/photos/casa-gekko/pool-sunset.jpg",
+   - ADD a photo: copy a line, paste it, change the name.
+   - REMOVE a photo: delete its line.
+   - REPLACE: change the name on the line.
+   The FIRST line is the big cover photo of that property.
+
+3. Commit changes. Wait 1-2 minutes, then press Ctrl+F5 on the site.
+
+Rules: keep the quotes "..." and the comma at the end of each line,
+and keep the list between [ and ].
+
+Link-preview picture (WhatsApp/Google): it is set separately in each
+property's index.html, line  <meta property="og:image" content="...">
